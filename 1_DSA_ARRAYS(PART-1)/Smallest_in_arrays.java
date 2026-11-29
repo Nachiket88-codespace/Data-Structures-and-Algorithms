@@ -1,18 +1,20 @@
 public class Smallest_in_arrays {
 
-    public static int Smallest_number(int arrays[]){
+    public static int find_smallest(int num[]){
         int smallest = Integer.MAX_VALUE ; 
-        for(int i=0 ; i<arrays.length ; i++){
-            if(arrays[i] < smallest){
-                smallest = arrays[i] ; 
+        for(int i=0 ; i<num.length ; i++){
+            if(num[i]<smallest){
+                smallest = num[i] ;
             }
         }
         return smallest ; 
     }
     public static void main(String[] args) {
-        int values[] = {2,3,5,7,11,13,17,19,21,-8} ;
+     
+        int array[] = {10,20,30,40,5,60,70,80} ;
 
-        int answer = Smallest_number(values) ; 
-        System.out.println("smallest number in arrays is : "+answer);
+        int small = find_smallest(array) ;
+        System.out.println("smallest in array is : "+small);
+        
     }
 }

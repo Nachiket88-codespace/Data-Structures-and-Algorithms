@@ -1,30 +1,28 @@
 import java.util.*;
+
 public class String_linear_search {
 
-    public static int string_search(String menus[] , String choice){
-        for(int i=0 ; i<menus.length ; i++){
-            if(menus[i].equals(choice)){
-                return  i ; 
+    public static int search_menu(String menu[],String dish){
+        for(int i=0 ; i<=menu.length-1 ; i++){
+            if(menu[i].equals(dish)){
+                return i ;
             }
         }
-        return -1 ; 
+        return -1 ;
     }
-
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in) ; 
+        Scanner sc = new Scanner(System.in);
+        String array[] = {"dosa","idli","poha","upma","tea","coffee"} ;
 
-        String dish ; 
-        System.out.println("enter your favourite dish : ");
-        dish = sc.nextLine() ;
+        System.out.print("enter dish: ");
+        String dish = sc.nextLine() ;
 
-        String menu[] = {"poha","upma","wada","dosa","idli","pongal"} ; 
-        int index = string_search(menu, dish) ; 
+        int index = search_menu(array, dish) ;
         if(index != -1){
-            System.out.println("dish found at index : " + index);
-            System.out.println("dish is : "+menu[index]);
+            System.out.println(dish+" found at index : "+index);
         }
         else{
-            System.out.println("no dish found");
+            System.out.println("no key found !");
         }
 
         sc.close();

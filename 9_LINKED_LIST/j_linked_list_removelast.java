@@ -87,6 +87,7 @@ public class j_linked_list_removelast {
         int val = tail.data ;
         temp.next = null;
         tail = temp;
+        size-- ;
         return val ;
     }
 

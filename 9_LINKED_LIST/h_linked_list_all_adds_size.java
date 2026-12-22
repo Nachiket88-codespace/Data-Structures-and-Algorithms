@@ -1,0 +1,76 @@
+public class h_linked_list_all_adds_size {
+
+    public static class Node{
+        int data ;
+        Node next ;
+
+        Node(int data){
+            this.data = data ;
+            this.next = null ;
+        }
+    }
+    public static Node head ;
+    public static Node tail ;
+    public static int size ;
+
+    public void addfirst(int data){
+        Node newnode = new Node(data) ;
+        size++ ;
+        if(head==null){
+            head = tail = newnode;
+            return ;
+        }
+        newnode.next = head ;
+        head = newnode ;
+    }
+
+    public void addlast(int data){
+        Node newnode = new Node(data) ;
+        size++ ;
+        if(head==null){
+            head=tail=newnode;
+            return ;
+        }
+        tail.next = newnode;
+        tail=newnode;
+    }
+
+    public void add_middle(int index,int data){
+        if(head==null){
+            addfirst(data);
+            return ;
+        }
+        Node temp = head;
+        Node newnode = new Node(data);
+        size++ ;
+        int i=0 ;
+
+        while(i<index-1){
+            temp = temp.next ;
+            i++ ;
+        }
+        newnode.next = temp.next ;
+        temp.next = newnode ;
+    }
+
+    public void printll(){
+        Node temp = head ;
+        while(temp != null){
+            System.out.print(temp.data+"->");
+            temp = temp.next ;
+        }
+        System.out.println("null");
+    }
+    public static void main(String[] args) {
+        h_linked_list_all_adds_size ll = new h_linked_list_all_adds_size();
+        ll.addfirst(1);
+        ll.addfirst(2);
+        ll.addfirst(3);
+        ll.addlast(6);
+        ll.addlast(7);
+        ll.add_middle(3, 4);
+        ll.add_middle(4, 5);
+        ll.printll();
+        System.out.println(h_linked_list_all_adds_size.size);
+    }
+}
